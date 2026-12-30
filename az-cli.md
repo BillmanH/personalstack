@@ -1,0 +1,1 @@
+az feature register --subscription a6cfe0d3-4287-4ccc-9d6b-c70a2685e846 --namespace Microsoft.DeviceOnboarding --name AzureLocalZTP

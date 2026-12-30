@@ -1,2 +1,10 @@
 # Omitting sensitive resource information
 .github/skills/azure-local-thinkstation/resources.yml
+
+
+# Experimental data files
+data/colmap/*
+data/frame-review/*
+data/images/*
+
+data/video/*.mp4
