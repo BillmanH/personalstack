@@ -1,0 +1,21 @@
+schema_version: 1
+
+azure:
+  tenant_id: "<tenant ID>"
+  subscription:
+    id: "<subscription ID>"
+
+arc:
+  resource_group: "<Arc resource group>"
+  machine:
+    name: "<Arc machine name>"
+
+connectivity:
+  ssh:
+    local_user: "<local SSH username>"
+    # Optional: needed only for key authentication or alias-based SSH.
+    key_path: ""
+    alias: ""
+  lan:
+    # Optional: refresh from Azure before using direct LAN SSH.
+    ipv4: ""
