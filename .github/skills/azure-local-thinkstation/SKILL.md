@@ -93,6 +93,8 @@ az ssh arc `
 
 `Virtual Machine Local User Login` does not grant Entra certificate login. Entra authentication uses the `Microsoft.HybridCompute/machines/login/action` data action from `Virtual Machine User Login` or `Virtual Machine Administrator Login`.
 
+Grant access by adding users to the `home-iot-stack-operators` Entra group, which holds `Virtual Machine Administrator Login` at subscription scope. Role assignments on the Arc machine or its `AzLocal-ManagedResources-*` resource group fail with `DenyAssignmentAuthorizationFailed`, even for Owners, because Azure Local manages that group. See [the IoT Operations permissions guide](../../../docs/iot-operations-permissions.md).
+
 If the extension is missing, an authorized resource operator can install it:
 
 ```powershell
@@ -169,9 +171,9 @@ On 2026-12-27:
 - The Arc machine was `Connected`, provisioning had succeeded, and the agent reported Microsoft Azure Linux 3.0.
 - `az ssh arc` reached the SSH daemon through the Azure relay after its port 22 service configuration was enabled.
 - The machine's `AADSSHLoginForLinux` extension was installed at version 1.0.3600.2 and reported `Succeeded`.
-- Entra SSH is currently blocked because the identity has `Virtual Machine Local User Login` but lacks `Virtual Machine User Login` or `Virtual Machine Administrator Login`. See [the IoT Operations permissions guide](../../../docs/iot-operations-permissions.md).
+- On 2026-12-29, Entra SSH with sudo succeeded through the Arc relay after the user was added to `home-iot-stack-operators`. Before that, it was blocked because the identity had only `Virtual Machine Local User Login`.
 - K3s 1.35.4 was enabled and its single node reached `Ready`. It has not yet been onboarded as an Arc-enabled Kubernetes resource.
-- Azure CLI was installed on the host. IoT Operations initialization and instance deployment are paused pending Entra SSH and role-assignment permissions.
+- Azure CLI was installed on the host. IoT Operations initialization and instance deployment had not started as of 2026-12-29; the required login and onboarding permissions are now granted through the operators group.
 - The existing key at `$SSH_KEY_PATH` was rejected by the machine, so key authentication is not currently usable.
 - Direct SSH to the LAN address on port 22 timed out from the verifying workstation. Use the Arc relay unless LAN SSH is specifically required and its firewall/service state has been checked.
 
