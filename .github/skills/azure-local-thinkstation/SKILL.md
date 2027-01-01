@@ -166,14 +166,15 @@ Keep the local SSH configuration and keys outside the repository.
 
 ## Verified state and known limitations
 
-On 2026-12-27:
-
 - The Arc machine was `Connected`, provisioning had succeeded, and the agent reported Microsoft Azure Linux 3.0.
 - `az ssh arc` reached the SSH daemon through the Azure relay after its port 22 service configuration was enabled.
 - The machine's `AADSSHLoginForLinux` extension was installed at version 1.0.3600.2 and reported `Succeeded`.
 - On 2026-12-29, Entra SSH with sudo succeeded through the Arc relay after the user was added to `home-iot-stack-operators`. Before that, it was blocked because the identity had only `Virtual Machine Local User Login`.
-- K3s 1.35.4 was enabled and its single node reached `Ready`. It has not yet been onboarded as an Arc-enabled Kubernetes resource.
-- Azure CLI was installed on the host. IoT Operations initialization and instance deployment had not started as of 2026-12-29; the required login and onboarding permissions are now granted through the operators group.
+- The K3s 1.35.4 single node is `Ready` and Arc-enabled as `MZ00QNHP` in `home-iot-stack`. OIDC/workload identity and custom locations are enabled.
+- Azure IoT Operations Essentials instance `mz00qnhp-aio` (version 1.5.87) is deployed to `MZ00QNHP` using the stable runtime. Its custom location is `mz00qnhp-aio-cl`.
+- The dedicated Device Registry namespace is `mz00qnhp-aio-ns`; the schema registry is `mz00qnhp-aio-schema`, backed by HNS storage account `mz00qnhpaio`.
+- `az iot ops check --as-object` reported the post-deployment service summary successful. OPC UA is not part of the Essentials SKU; no assets, devices, or dataflows have been configured yet.
+- Other AIO instances in the subscription are separate deployments and were not modified.
 - The existing key at `$SSH_KEY_PATH` was rejected by the machine, so key authentication is not currently usable.
 - Direct SSH to the LAN address on port 22 timed out from the verifying workstation. Use the Arc relay unless LAN SSH is specifically required and its firewall/service state has been checked.
 

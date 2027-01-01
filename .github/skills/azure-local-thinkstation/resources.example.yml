@@ -9,6 +9,25 @@ arc:
   resource_group: "<Arc resource group>"
   machine:
     name: "<Arc machine name>"
+  kubernetes:
+    resource_group: "<Arc-enabled Kubernetes resource group>"
+    cluster:
+      name: "<Arc-enabled Kubernetes cluster name>"
+      custom_location: "<AIO custom location name>"
+
+iot_operations:
+  instance:
+    name: "<IoT Operations instance name>"
+    sku: "<Essentials or Standard>"
+    version: "<deployed IoT Operations version>"
+    namespace: "<Kubernetes namespace>"
+  device_registry:
+    namespace: "<Device Registry namespace name>"
+  schema_registry:
+    name: "<schema registry resource name>"
+    registry_namespace: "<schema registry namespace>"
+  storage_account:
+    name: "<schema storage account name>"
 
 connectivity:
   ssh:

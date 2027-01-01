@@ -26,11 +26,13 @@ The Owner account's Entra SSH access through the Arc relay, including sudo, was 
 
 The Arc-enabled server is `Connected`, the `AADSSHLoginForLinux` extension reports `Succeeded`, K3s is installed and its node is `Ready`, and the required Azure resource providers are registered.
 
-The following steps remain incomplete:
+## Deployment status
 
-- Arc Kubernetes resource onboarding.
-- IoT Operations initialization and instance deployment.
-- Schema registry and Device Registry namespace creation.
+The Lenovo SFF is Arc-enabled as Kubernetes cluster `MZ00QNHP` in `home-iot-stack`. Azure IoT Operations instance `mz00qnhp-aio` is deployed there with the Essentials SKU and stable runtime (version 1.5.87). Its existing Device Registry namespace, schema registry, and schema storage in `home-iot-stack` are the designated source of truth for device and asset management and schemas. The Lenovo deployment stays as-is; other sites will adopt these resources later. See the [unified device inventory design](./unified-device-inventory.md).
+
+The post-deployment `az iot ops check --as-object` service summary succeeded. Essentials does not include OPC UA. No assets, devices, or dataflows have been configured yet.
+
+The schema storage account has hierarchical namespace enabled, requires HTTPS/TLS 1.2, disables shared-key access and anonymous blob access, and allows public network access for edge connectivity. The schema registry uses managed identity for blob access.
 
 ## Verify access
 
@@ -56,15 +58,26 @@ az ssh arc `
 
 Success means the remote command returns the machine hostname without prompting for a local account password. Do not treat an `az ssh arc` exit code alone as proof; inspect the remote output.
 
-## Resume deployment
+## Verify deployment
 
-1. Confirm the K3s node remains `Ready`.
-2. Arc-enable the K3s cluster in `home-iot-stack`.
-3. Configure the cluster for Azure Arc workload identity and custom locations.
-4. Run `az iot ops init` for the connected cluster.
-5. Create or select the schema registry and Device Registry namespace.
-6. Run `az iot ops create` using the stable runtime.
-7. Run `az iot ops check` and verify a healthy instance.
-8. Record the connected-cluster, custom-location, schema-registry, namespace, and IoT Operations instance names in the local ignored `resources.yml`.
+Use the current Azure CLI subscription context and the secure cluster kubeconfig/tunnel setup:
 
-For production workloads, configure the required secure settings and certificate trust before deploying the instance. Review the current Azure IoT Operations supported Kubernetes environments and licensing before proceeding.
+```powershell
+$subscriptionId = az account show --query id --output tsv
+
+az connectedk8s show `
+  --subscription $subscriptionId `
+  --resource-group home-iot-stack `
+  --name MZ00QNHP `
+  --query "{name:name,connectivityStatus:connectivityStatus,provisioningState:provisioningState,oidcIssuerEnabled:oidcIssuerProfile.enabled}" `
+  --output table
+
+az iot ops list `
+  --subscription $subscriptionId `
+  --resource-group home-iot-stack `
+  --output table
+
+az iot ops check --as-object
+```
+
+The verified local resource names are recorded in the gitignored [resources.yml](../.github/skills/azure-local-thinkstation/resources.yml). For production workloads, review supported Kubernetes environments and licensing, then configure production-appropriate certificates, trust, and network controls.
