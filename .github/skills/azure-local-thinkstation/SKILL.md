@@ -174,6 +174,7 @@ Keep the local SSH configuration and keys outside the repository.
 - Azure IoT Operations Essentials instance `mz00qnhp-aio` (version 1.5.87) is deployed to `MZ00QNHP` using the stable runtime. Its custom location is `mz00qnhp-aio-cl`.
 - The dedicated Device Registry namespace is `mz00qnhp-aio-ns`; the schema registry is `mz00qnhp-aio-schema`, backed by HNS storage account `mz00qnhpaio`.
 - `az iot ops check --as-object` reported the post-deployment service summary successful. OPC UA is not part of the Essentials SKU; no assets, devices, or dataflows have been configured yet.
+- On 2027-01-01, connector templates `onvif-connector` (ONVIF 1.6.9) and `rest-http-connector` (REST/HTTP 1.4.4) were added to `mz00qnhp-aio`. Both report `Succeeded` and have synced to the cluster as `connectortemplates.akri.iotoperations.azure.com`. Connector pods start only after a device uses a `Microsoft.Onvif` or `Microsoft.Http` inbound endpoint.
 - Other AIO instances in the subscription are separate deployments and were not modified.
 - The existing key at `$SSH_KEY_PATH` was rejected by the machine, so key authentication is not currently usable.
 - Direct SSH to the LAN address on port 22 timed out from the verifying workstation. Use the Arc relay unless LAN SSH is specifically required and its firewall/service state has been checked.

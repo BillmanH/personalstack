@@ -28,6 +28,9 @@ iot_operations:
     registry_namespace: "<schema registry namespace>"
   storage_account:
     name: "<schema storage account name>"
+  connector_templates:
+    - name: "<connector template name>"
+      metadata_ref: "<connector metadata reference>"
 
 connectivity:
   ssh:

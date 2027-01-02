@@ -49,6 +49,8 @@ Reuse the existing East US resources. Do not create a new shared resource group 
 
 Prefix device and asset names with the site, such as `home-`, `work-se1000-`, or `work-bel-`. Use an ADR attribute such as `site` to record which instance should serve each device. Manage operator access through the `home-iot-stack-operators` group rather than per-user assignments.
 
+`mz00qnhp-aio` has the `onvif-connector` (ONVIF) and `rest-http-connector` (REST/HTTP) connector templates. It can serve migrated ONVIF cameras, such as the legacy Tapo and patio devices, when they're physically at the home site.
+
 ## Future migration plan
 
 Leave `mz00qnhp-aio` and its dependencies unchanged. When ready, migrate the other instances one at a time:

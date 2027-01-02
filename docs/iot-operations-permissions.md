@@ -32,6 +32,19 @@ The Lenovo SFF is Arc-enabled as Kubernetes cluster `MZ00QNHP` in `home-iot-stac
 
 The post-deployment `az iot ops check --as-object` service summary succeeded. Essentials does not include OPC UA. No assets, devices, or dataflows have been configured yet.
 
+These connector templates are installed on the instance:
+
+| Template | Connector | Metadata version | Device endpoint type |
+| --- | --- | --- | --- |
+| `onvif-connector` | ONVIF | 1.6.9 | `Microsoft.Onvif` |
+| `rest-http-connector` | REST/HTTP | 1.4.4 | `Microsoft.Http` |
+
+Connector pods are created only after a device uses a matching inbound endpoint type. The REST/HTTP connector image supports only `linux/amd64`; the Lenovo SFF node is x86_64.
+
+```powershell
+az iot ops connector template list --resource-group home-iot-stack --instance mz00qnhp-aio --output table
+```
+
 The schema storage account has hierarchical namespace enabled, requires HTTPS/TLS 1.2, disables shared-key access and anonymous blob access, and allows public network access for edge connectivity. The schema registry uses managed identity for blob access.
 
 ## Verify access
